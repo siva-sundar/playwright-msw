@@ -1,0 +1,31 @@
+{
+  "name": "playwright-msw",
+  "version": "1.0.0",
+  "description": "Sample HTML page with Playwright tests",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "playwright test",
+    "test:ui": "playwright test --ui",
+    "test:headed": "playwright test --headed",
+    "postinstall": "playwright install",
+    "install:browsers": "playwright install"
+  },
+  "keywords": [
+    "playwright",
+    "testing",
+    "html"
+  ],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@msw/playwright": "^0.4.2",
+    "@playwright/test": "^1.40.0",
+    "msw": "^2.11.6"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
+  }
+}

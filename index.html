@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sample Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #message {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #e8f5e9;
+            border-left: 4px solid #4CAF50;
+            display: none;
+        }
+        input {
+            padding: 8px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the Sample Test Page</h1>
+        <p>This is a sample HTML page for testing with Playwright.</p>
+        
+        <div>
+            <label for="nameInput">Enter your name:</label><br>
+            <input type="text" id="nameInput" placeholder="Your name here">
+        </div>
+        
+        <button id="submitBtn">Submit</button>
+        <button id="resetBtn">Reset</button>
+        
+        <div id="message"></div>
+        
+        <div style="margin-top: 30px;">
+            <h2>Sample Elements</h2>
+            <ul>
+                <li>First item</li>
+                <li>Second item</li>
+                <li>Third item</li>
+            </ul>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h2>Sample Items from API</h2>
+            <button id="loadItemsBtn">Load Items</button>
+            <div id="itemsContainer" style="margin-top: 15px;">
+                <p id="itemsStatus" style="color: #666;">Click "Load Items" to fetch sample items from API</p>
+            </div>
+            <ul id="itemsList" style="display: none;"></ul>
+        </div>
+    </div>
+
+    <script>
+        const submitBtn = document.getElementById('submitBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const nameInput = document.getElementById('nameInput');
+        const message = document.getElementById('message');
+
+        submitBtn.addEventListener('click', () => {
+            const name = nameInput.value.trim();
+            if (name) {
+                message.textContent = `Hello, ${name}! Welcome to the test page.`;
+                message.style.display = 'block';
+            } else {
+                message.textContent = 'Please enter your name first.';
+                message.style.display = 'block';
+                message.style.backgroundColor = '#ffebee';
+                message.style.borderLeftColor = '#f44336';
+            }
+        });
+
+        resetBtn.addEventListener('click', () => {
+            nameInput.value = '';
+            message.style.display = 'none';
+        });
+
+        // Load items from API
+        const loadItemsBtn = document.getElementById('loadItemsBtn');
+        const itemsContainer = document.getElementById('itemsContainer');
+        const itemsList = document.getElementById('itemsList');
+        const itemsStatus = document.getElementById('itemsStatus');
+
+        loadItemsBtn.addEventListener('click', async () => {
+            try {
+                itemsStatus.textContent = 'Loading items...';
+                itemsStatus.style.color = '#666';
+                
+                const response = await fetch('/api/items');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                if (data.items && data.items.length > 0) {
+                    itemsList.innerHTML = '';
+                    data.items.forEach(item => {
+                        const li = document.createElement('li');
+                        li.textContent = `${item.name} - ${item.description}`;
+                        itemsList.appendChild(li);
+                    });
+                    itemsList.style.display = 'block';
+                    itemsStatus.style.display = 'none';
+                } else {
+                    itemsStatus.textContent = 'No items found';
+                    itemsStatus.style.color = '#666';
+                    itemsList.style.display = 'none';
+                }
+            } catch (error) {
+                itemsStatus.textContent = `Error loading items: ${error.message}`;
+                itemsStatus.style.color = '#f44336';
+                itemsList.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
+
